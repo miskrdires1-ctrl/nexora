@@ -1,0 +1,20 @@
+{
+  "name": "nexora",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Nexora – Enterprise Operations & Workforce Management SaaS",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:api": "npm --workspace=@nexora/api run start:dev",
+    "dev:web": "npm --workspace=@nexora/web run dev",
+    "build": "npm --workspace=@nexora/types run build && npm --workspace=@nexora/shared run build && npm --workspace=@nexora/api run build && npm --workspace=@nexora/web run build",
+    "test": "npm --workspace=@nexora/api run test",
+    "lint": "npm --workspace=@nexora/api run lint && npm --workspace=@nexora/web run lint"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
